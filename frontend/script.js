@@ -495,3 +495,50 @@ if (mobileLangToggleBtn) { // Handle mobile toggle separately if it exists
         setLanguage(currentLang);
     });
 }
+// ... existing code ...
+
+/**
+ * Handles the redirection to the PHQ-9 form page.
+ */
+function openPHQ9Form() {
+    window.location.href = 'feedback.html';
+}
+
+// Event listener for the form submission on feedback.html
+const phq9Form = document.getElementById('phq-9-form');
+if (phq9Form) {
+    phq9Form.addEventListener('submit', function(event) {
+        event.preventDefault();
+        
+        let score = 0;
+        let allAnswered = true;
+        
+        for (let i = 1; i <= 9; i++) {
+            const questionName = `q${i}`;
+            const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+            
+            if (selectedOption) {
+                score += parseInt(selectedOption.value);
+            } else {
+                allAnswered = false;
+                break;
+            }
+        }
+        
+        if (allAnswered) {
+            alert(`Thank you for your feedback! Your PHQ-9 score is: ${score}`);
+            // In a real application, you would send this score to a server
+            // For example:
+            // fetch('/submit-phq9', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify({ score: score })
+            // }).then(response => response.json())
+            //   .then(data => console.log(data))
+            //   .catch(error => console.error('Error:', error));
+            
+        } else {
+            alert('Please answer all questions before submitting.');
+        }
+    });
+}
