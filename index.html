@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CareSpace - Mental Health Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <link rel="stylesheet" href="./frontend/styles.css" />
+</head>
+<body class="bg-gradient-to-b from-green-50 to-white flex flex-col min-h-screen">
+
+    <header class="w-full shadow-sm bg-white sticky top-0 z-50">
+        <nav class="max-w-6xl mx-auto flex justify-between items-center py-4 px-6">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="./frontend/logo.svg" alt="CareSpace Logo" class="h-20" />
+                <span class="text-2xl font-bold text-green-600">CareSpace</span>
+            </a>
+            <div class="hidden md:flex gap-6 text-gray-700 items-center">
+                <button id="lang-toggle" class="px-3 py-1 border rounded-lg hover:bg-gray-100">HI / EN</button>
+                <a href="index.html" class="hover:text-green-600" data-i18n="home">Home</a>
+                <a href="#features" class="hover:text-green-600" data-i18n="features">Features</a>
+                <a href="#about" class="hover:text-green-600" data-i18n="about">About</a>
+                <a href="#resources" class="hover:text-green-600" data-i18n="resources">Resources</a>
+                <a href="./frontend/auth.html" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700" data-i18n="loginSignup">Login/Signup</a>
+            </div>
+            <button id="hamburger-btn" class="md:hidden text-gray-700 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </nav>
+        <div id="mobile-menu" class="hidden md:hidden w-full bg-white shadow-sm py-4">
+            <div class="flex flex-col items-center gap-4 text-gray-700">
+                <button id="mobile-lang-toggle" class="px-3 py-1 border rounded-lg hover:bg-gray-100">HI / EN</button>
+                <a href="index.html" class="hover:text-green-600" data-i18n="home">Home</a>
+                <a href="#features" class="hover:text-green-600" data-i18n="features">Features</a>
+                <a href="#about" class="hover:text-green-600" data-i18n="about">About</a>
+                <a href="#resources" class="hover:text-green-600" data-i18n="resources">Resources</a>
+                <a href="./frontend/auth.html" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 w-fit" data-i18n="loginSignup">Login/Signup</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+
+        <section id="hero" class="flex flex-col md:flex-row items-center justify-between max-w-6xl mx-auto px-6 py-16">
+            <div data-aos="fade-right" class="max-w-lg">
+                <h2 class="text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight" data-i18n="supportingHeader">
+                    Supporting <span class="text-green-600">Campus Mental Health</span>
+                </h2>
+                <p class="mt-6 text-lg text-gray-600" data-i18n="supportingText">
+                    CareSpace provides a safe space for students to connect with professionals,
+                    track well-being, and access trusted resources to improve mental health on campus.
+                </p>
+                <div class="mt-6 flex gap-4">
+                    <a href="./frontend/auth.html?view=therapists" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-flex items-center" data-i18n="offlineSupport">
+                        Offline Support →
+                    </a>
+                    <a href="./frontend/ai-chat.html" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 inline-flex items-center" data-i18n="aiSupport">
+                        AI Support →
+                    </a>
+                    <a href="#about" class="border px-6 py-3 rounded-lg hover:bg-gray-100" data-i18n="learnMore">Learn More</a>
+                </div>
+            </div>
+            <img
+                src="./frontend/mental_illustration.png"
+                alt="Mental Health Illustration"
+                class="w-full max-w-md mt-10 md:mt-0"
+                data-aos="fade-left"
+            />
+        </section>
+
+        <section id="features" class="max-w-6xl mx-auto px-6 py-20">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-gray-800 mb-10" data-i18n="platformFeaturesHeader">Platform Features</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div id="anonymous-chat-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="fade-up">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="aiChatTitle">Anonymous Chat</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="aiChatText">Click here to talk with your Collegemates Anonymously</p>
+                    </div>
+                    <div id="anonymous-chat-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md hidden">
+                        <div class="text-gray-600 mt-3 text-left">
+                            <h5 class="font-bold">Talking With Your Mates at GITAM VZG</h5>
+                            <div id="chatbot-container" class="mt-4 w-full h-80 border rounded-lg overflow-hidden flex flex-col">
+                                <div id="chatbot-messages" class="flex-1 overflow-y-auto p-4 space-y-4">
+                                    <div class="bg-gray-100 text-gray-800 p-3 rounded-lg self-start max-w-[80%]">
+                                        I am stressed about my MID exam tomorrow.
+                                    </div>
+                                </div>
+                                <div class="p-4 border-t flex gap-2">
+                                    <input type="text" id="user-input" placeholder="Type your message..." class="flex-1 border rounded-lg px-4 py-2" />
+                                    <button id="send-btn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="mood-tracking-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="zoom-in" data-aos-delay="200">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="moodTrackingTitle">Mood Tracking</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="moodTrackingText">Click here to monitor your emotional well-being.</p>
+                    </div>
+                    <div id="mood-tracking-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md hidden">
+                        <div class="text-center mt-3">
+                            <h4 class="text-xl font-semibold text-gray-800 mb-4">Your Mood Over the Last 7 Days</h4>
+                            <div class="w-full flex justify-center mb-8">
+                                <div id="moodChart" class="w-full h-40"></div>
+                            </div>
+                            <h4 class="text-xl font-semibold text-gray-800 mt-8">Tell us about your mood today</h4>
+                            <div class="mt-4 flex flex-wrap justify-center gap-2 max-w-2xl mx-auto">
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="0">0</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="1">1</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="2">2</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="3">3</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="4">4</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="5">5</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="6">6</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="7">7</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="8">8</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="9">9</div>
+                                <div class="mood-option cursor-pointer p-4 rounded-full border border-gray-300 w-12 h-12 flex items-center justify-center text-lg font-bold text-gray-700 hover:bg-green-200 transition-all" data-mood="10">10</div>
+                            </div>
+                            <p id="mood-text" class="mt-4 text-xl font-semibold text-gray-800">Select your mood</p>
+                            <div class="mt-6">
+                                <textarea id="mood-entry-text" placeholder="Tell us more..." class="w-full border rounded-lg px-4 py-3 h-24" required></textarea>
+                                <button id="submit-mood-entry" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 w-full mt-2">Submit</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="resource-library-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="zoom-in" data-aos-delay="400">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="resourceLibraryTitle">Resource Library</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="resourceLibraryText">Click here to access guides, tips, and exercises.</p>
+                    </div>
+                    <div id="resource-library-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md hidden">
+                         <div class="text-gray-600 mt-3 text-left space-y-4">
+                            <div>
+                                <p class="font-bold">Pomodoro & Time Management</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Set a timer for 25 minutes. Work with complete focus.</li>
+                                    <li>Take a 5-minute break when the timer rings.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">The Campus Connection Method</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Commit to one low-pressure activity per week.</li>
+                                    <li>Practice active listening to form genuine connections.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">Release & Reset</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Tense every muscle in your body for 10 seconds.</li>
+                                    <li>Exhale and release all the tension at once.</li>
+                                </ul>
+                            </div>
+                             <div class="mt-4">
+                                <p class="font-bold">Video Guides</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li><a href="https://youtu.be/EnrNtaMskik?si=_tdAC8IEIrwZD8Ec" class="text-green-600 hover:underline" target="_blank">Managing Anxiety & Stress</a></li>
+                                    <li><a href="https://youtu.be/nQdM_Cku9pA?si=5IMJ-e6TJKgIjISt" class="text-green-600 hover:underline" target="_blank">Mindfulness for Beginners</a></li>
+                                    <li><a href="https://youtu.be/3cXGt2d1RyQ?si=TrK8JqutKalTc4X-" class="text-green-600 hover:underline" target="_blank">Guided Relaxation</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="bg-green-50 py-20">
+            <div class="max-w-6xl mx-auto px-6 py-20">
+                <div class="text-center" data-aos="fade-up">
+                    <h3 class="text-3xl font-bold text-gray-800" data-i18n="aboutHeader">About CareSpace</h3>
+                    <p class="mt-6 text-lg text-gray-600 max-w-3xl mx-auto" data-i18n="aboutText">
+                        CareSpace is designed to support students facing mental health challenges.
+                        Our goal is to reduce stigma, provide accessible help, and create a caring community
+                        where every student feels heard and supported.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="resources" class="max-w-6xl mx-auto px-6 py-20">
+            <div class="text-center">
+                <h3 class="text-3xl font-bold text-gray-800 mb-10" data-i18n="helpfulResourcesHeader">Helpful Resources</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div id="coping-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="fade-up">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="copingStrategiesTitle">Coping Strategies</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="copingStrategiesText">Click here to learn effective ways to manage stress and anxiety.</p>
+                    </div>
+                    <div id="coping-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md coping-content hidden">
+                        <div class="text-gray-600 mt-3 text-left space-y-4">
+                            <div>
+                                <p class="font-bold">Pomodoro & Time Management</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Set a timer for 25 minutes. Work with complete focus.</li>
+                                    <li>Take a 5-minute break when the timer rings.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">The Campus Connection Method</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Commit to one low-pressure activity per week.</li>
+                                    <li>Practice active listening to form genuine connections.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">Release & Reset</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Tense every muscle in your body for 10 seconds.</li>
+                                    <li>Exhale and release all the tension at once.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="meditation-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="fade-up" data-aos-delay="200">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="meditationGuidesTitle">Meditation Guides</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="meditationGuidesText">Click here for mindfulness and relaxation exercises.</p>
+                    </div>
+                    <div id="meditation-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md meditation-content hidden">
+                        <div class="text-gray-600 mt-3 text-left space-y-4">
+                            <div>
+                                <p class="font-bold">Mindful Breathing</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Find a comfortable position and close your eyes.</li>
+                                    <li>Focus on your breath. Notice the sensation of air entering and leaving your body.</li>
+                                    <li>When your mind wanders, gently bring your focus back to your breath.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">Body Scan Meditation</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Lie on your back or sit comfortably.</li>
+                                    <li>Bring your attention to your feet. Notice any sensations.</li>
+                                    <li>Slowly move your focus up through each part of your body.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <p class="font-bold">Guided Imagery</p>
+                                <ul class="list-disc list-inside mt-1 text-sm space-y-1">
+                                    <li>Find a quiet place and sit comfortably.</li>
+                                    <li>Imagine a peaceful scene, like a forest or a beach.</li>
+                                    <li>Focus on the sights, sounds, and smells of this "safe place."</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="contacts-card" class="bg-white p-6 rounded-2xl shadow-md hover:shadow-lg cursor-pointer" data-aos="fade-up" data-aos-delay="400">
+                        <h4 class="text-lg font-semibold text-green-600" data-i18n="emergencyContactsTitle">Emergency Contacts</h4>
+                        <p class="text-gray-600 mt-3" data-i18n="emergencyContactsText">Helplines and local support for urgent assistance.</p>
+                    </div>
+                    <div id="contacts-content" class="md:col-span-3 bg-white p-6 rounded-2xl shadow-md contacts-content hidden">
+                        <div class="text-gray-600 mt-3 text-left space-y-4">
+                            <div>
+                                <p class="font-bold">Vandrevala Foundation</p>
+                                <p class="text-sm">Helpline: <a href="tel:9999666555" class="text-green-600">9999666555</a> (WhatsApp chat support available)</p>
+                                <p class="text-sm">Time: 24x7 | 7 days a week</p>
+                                <p class="text-sm">Languages: English, हिंदी, and many other regional languages</p>
+                                <p class="text-sm">Website: <a href="https://www.vandrevalafoundation.com/" class="text-green-600" target="_blank">vandrevalafoundation.com</a></p>
+                            </div>
+                            <div>
+                                <p class="font-bold">Tele MANAS</p>
+                                <p class="text-sm">Helpline: <a href="tel:14416" class="text-green-600">14416</a></p>
+                                <p class="text-sm">Time: 24/7 | 7 days a week</p>
+                                <p class="text-sm">Languages: English, हिंदी, and many other regional languages</p>
+                                <p class="text-sm">Website: <a href="https://telemanas.mohfw.gov.in/home" class="text-green-600" target="_blank">telemanas.mohfw.gov.in</a></p>
+                            </div>
+                            <div>
+                                <p class="font-bold">Fortis</p>
+                                <p class="text-sm">Helpline: <a href="tel:+918376804102" class="text-green-600">+91-8376804102</a></p>
+                                <p class="text-sm">Time: 24 hours | 7 days a week</p>
+                                <p class="text-sm">Languages: English, हिंदी, and many other regional languages</p>
+                                <p class="text-sm">Website: <a href="http://www.fortishealthcare.com/" class="text-green-600" target="_blank">fortishealthcare.com</a></p>
+                            </div>
+                            <div>
+                                <p class="font-bold">1Life Suicide Prevention & Crisis Support</p>
+                                <p class="text-sm">Helpline: <a href="tel:7893078930" class="text-green-600">7893078930</a></p>
+                                <p class="text-sm">Time: 5am to 12 am | 7 days a week</p>
+                                <p class="text-sm">Languages: हिंदी, English, తెలుగు, and many other regional languages</p>
+                                <p class="text-sm">Website: <a href="https://1life.org.in/" class="text-green-600" target="_blank">1life.org.in</a></p>
+                            </div>
+                            <div>
+                                <p class="font-bold">Voice That Cares (VTC)</p>
+                                <p class="text-sm">Helpline: <a href="tel:8448844845" class="text-green-600">8448-8448-45</a></p>
+                                <p class="text-sm">Time: 9am-9pm | 7 days a week</p>
+                                <p class="text-sm">Languages: English, हिंदी and తెలుగు</p>
+                                <p class="text-sm">Website: <a href="https://www.rocf.org/voice-that-cares/" class="text-green-600" target="_blank">rocf.org/voice-that-cares/</a></p>
+                            </div>
+                            <div>
+                                <p class="font-bold">Roshni Trust</p>
+                                <p class="text-sm">Helpline: <a href="tel:+918142020033" class="text-green-600">+91 8142020033</a>, <a href="tel:+918142020044" class="text-green-600">+91 8142020044</a></p>
+                                <p class="text-sm">Time: 11:00 AM - 9:00 PM | 7 days a week</p>
+                                <p class="text-sm">Languages: తెలుగు, हिंदी, English</p>
+                                <p class="text-sm">Website: <a href="https://roshinitrust.com/" class="text-green-600" target="_blank">roshinitrust.com</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="premium-model" class="max-w-6xl mx-auto px-6 py-20 bg-green-50 text-center">
+            <div class="max-w-3xl mx-auto" data-aos="fade-up">
+                <h3 class="text-3xl font-bold text-gray-800" data-i18n="premiumModelHeader">Unlock More with Our Premium Model</h3>
+                <p class="mt-4 text-gray-600" data-i18n="premiumModelText">
+                    Upgrade to our premium plan for unlimited anonymous chats, therapy sessions off-campus, and personalized recommendations from our AI assistant.
+                </p>
+                <button class="mt-8 bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700" data-i18n="explorePremium">
+                    Explore Premium
+                </button>
+            </div>
+        </section>
+
+        <section id="contact" class="bg-green-50 py-20">
+            <div class="max-w-6xl mx-auto px-6 py-20">
+                <div class="text-center" data-aos="fade-up">
+                    <h3 class="text-3xl font-bold text-gray-800" data-i18n="getInTouchHeader">Get in Touch</h3>
+                    <p class="mt-4 text-gray-600" data-i18n="getInTouchText">We’re here to listen and support you anytime.</p>
+                    <form class="mt-8 max-w-xl mx-auto space-y-4">
+                        <input type="text" data-i18n-placeholder="yourName" placeholder="Your Name" class="w-full border rounded-lg px-4 py-3" required />
+                        <input type="email" data-i18n-placeholder="yourEmail" placeholder="Your Email" class="w-full border rounded-lg px-4 py-3" required />
+                        <textarea data-i18n-placeholder="yourMessage" placeholder="Your Message" class="w-full border rounded-lg px-4 py-3 h-32" required></textarea>
+                        <button type="submit" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 w-full" data-i18n="sendMessage">
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t py-6 text-center text-gray-600">
+        <p>© <span id="year"></span> CareSpace. <span data-i18n="allRightsReserved">All rights reserved.</span></p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/flowbite/1.8.1/flowbite.min.js"></script>
+    <script src="./frontend/script.js"></script>
+</body>
+</html>
